@@ -24,13 +24,21 @@ export default function AgentHomeScreen() {
 
           {/* Header over map */}
           <View style={styles.header}>
-            <TouchableOpacity style={styles.menuButton}>
+            <TouchableOpacity style={styles.menuButton} onPress={() => router.push('/(agent)/sidebar')}>
               <Ionicons name="menu" size={24} color="#111827" />
             </TouchableOpacity>
 
             <TouchableOpacity 
               style={[styles.statusToggle, isOnline ? styles.statusOnline : styles.statusOffline]}
-              onPress={() => setIsOnline(!isOnline)}
+              onPress={() => {
+                setIsOnline(!isOnline);
+                if (!isOnline) {
+                  // Simulate receiving a mission when going online
+                  setTimeout(() => {
+                    router.push('/(agent)/mission-alert');
+                  }, 1500);
+                }
+              }}
             >
               <View style={[styles.statusDot, isOnline ? styles.statusDotOnline : styles.statusDotOffline]} />
               <Text style={styles.statusText}>{isOnline ? 'EN LIGNE' : 'HORS LIGNE'}</Text>

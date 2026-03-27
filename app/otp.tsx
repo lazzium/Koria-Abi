@@ -1,11 +1,12 @@
 import React from 'react';
 import { View, Text, StyleSheet, TouchableOpacity, SafeAreaView } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
-import { useRouter } from 'expo-router';
+import { useRouter, useLocalSearchParams } from 'expo-router';
 import { KoriaLogo } from '../components/KoriaLogo';
 
 export default function OTPScreen() {
   const router = useRouter();
+  const { role } = useLocalSearchParams();
   const code = ["3", "8", "7", ""];
 
   return (
@@ -63,7 +64,7 @@ export default function OTPScreen() {
         <View style={styles.footer}>
           <TouchableOpacity 
             style={styles.button}
-            onPress={() => router.replace('/success')}
+            onPress={() => router.replace({ pathname: '/success', params: { role } })}
           >
             <Text style={styles.buttonText}>Vérifier</Text>
           </TouchableOpacity>

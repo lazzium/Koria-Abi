@@ -1,34 +1,25 @@
-import { Image } from 'expo-image';
 import React from 'react';
 import { View, Text, StyleSheet, TouchableOpacity } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useRouter } from 'expo-router';
+import MapBackground, { MapToggle } from '../../components/MapBackground';
 
 export default function AccueilScreen() {
   const router = useRouter();
+  const [mapType, setMapType] = React.useState<'standard' | 'hybrid'>('standard');
 
   return (
     <View style={styles.container}>
-      {/* Background Fake Map */}
-      <View style={styles.mapBackground}>
-        {/* Fake agent markers */}
-        <View style={[styles.agentMarker, { top: '20%', left: '15%' }]}>
-          <Text style={styles.agentMarkerText}>K</Text>
-        </View>
-        <View style={[styles.agentMarker, { top: '35%', right: '15%' }]}>
-          <Text style={styles.agentMarkerText}>K</Text>
-        </View>
-        <View style={[styles.agentMarker, { top: '50%', left: '25%' }]}>
-          <Text style={styles.agentMarkerText}>K</Text>
-        </View>
+      {/* Map Background (platform-aware) */}
+      <MapBackground mapType={mapType} />
 
-        {/* User Maker */}
-        <View style={styles.userMarker}>
-          <View style={styles.userMarkerInner} />
-        </View>
-      </View>
+      {/* Map Type Toggle (only renders on native) */}
+      <MapToggle 
+        mapType={mapType} 
+        onToggle={() => setMapType(prev => prev === 'standard' ? 'hybrid' : 'standard')} 
+      />
 
-      {/* Header */}
+      {/* Header (Overlayed) */}
       <View style={styles.header}>
         <TouchableOpacity style={styles.iconBtn} onPress={() => router.push('/sidebar')}>
           <Ionicons name="menu" size={24} color="#374151" />
@@ -39,7 +30,7 @@ export default function AccueilScreen() {
         </TouchableOpacity>
       </View>
 
-      {/* Location */}
+      {/* Location (Overlayed) */}
       <View style={styles.locationContainer}>
         <View style={styles.locationIconWrapper}>
           <Ionicons name="location" size={20} color="#14b8a6" />
@@ -50,7 +41,7 @@ export default function AccueilScreen() {
         </View>
       </View>
 
-      {/* Bottom Sheet */}
+      {/* Bottom Sheet (Overlayed) */}
       <View style={styles.bottomSheet}>
         <View style={styles.handleContainer}>
           <View style={styles.handle} />
@@ -86,23 +77,6 @@ export default function AccueilScreen() {
 
 const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: '#f3f4f6' },
-  mapBackground: {
-    position: 'absolute', top: 0, left: 0, right: 0, bottom: 0,
-    backgroundColor: '#fff', 
-    borderWidth: 1, borderColor: '#e5e7eb', // fake map lines placeholder
-  },
-  agentMarker: {
-    position: 'absolute', width: 32, height: 32, backgroundColor: '#14b8a6',
-    borderRadius: 8, alignItems: 'center', justifyContent: 'center',
-    borderWidth: 2, borderColor: '#fff', elevation: 5, shadowColor: '#000', shadowOffset: { width: 0, height: 2 }, shadowOpacity: 0.2, shadowRadius: 3
-  },
-  agentMarkerText: { color: '#fff', fontSize: 12, fontWeight: 'bold' },
-  userMarker: {
-    position: 'absolute', top: '40%', left: '45%', width: 40, height: 40,
-    backgroundColor: '#3b82f6', borderRadius: 20, alignItems: 'center', justifyContent: 'center',
-    borderWidth: 3, borderColor: '#fff', elevation: 5, shadowColor: '#000', shadowOffset: { width: 0, height: 2 }, shadowOpacity: 0.2, shadowRadius: 3
-  },
-  userMarkerInner: { width: 16, height: 16, backgroundColor: '#fff', borderRadius: 8 },
   header: {
     flexDirection: 'row', justifyContent: 'space-between', padding: 16, marginTop: 40,
   },
@@ -136,11 +110,11 @@ const styles = StyleSheet.create({
   actionGrid: { flexDirection: 'row', gap: 12, marginBottom: 20 },
   actionCardPrimary: {
     flex: 1, backgroundColor: '#f0fdfa', padding: 16, borderRadius: 16,
-    alignItems: 'center', borderWidth: 2, borderColor: '#14b8a6', marginLeft: 4, marginRight: 4
+    alignItems: 'center', borderWidth: 2, borderColor: '#14b8a6',
   },
   actionCard: {
     flex: 1, backgroundColor: '#f9fafb', padding: 16, borderRadius: 16,
-    alignItems: 'center', borderWidth: 1, borderColor: '#e5e7eb', marginLeft: 4, marginRight: 4
+    alignItems: 'center', borderWidth: 1, borderColor: '#e5e7eb',
   },
   actionIconPrimary: { marginBottom: 8 },
   actionIcon: { marginBottom: 8 },

@@ -1,7 +1,7 @@
 import React from 'react';
 import { View, Text, StyleSheet, TouchableOpacity, SafeAreaView, ScrollView } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
-import { useRouter } from 'expo-router';
+import { useRouter, useLocalSearchParams } from 'expo-router';
 
 export default function SuccessScreen() {
   const router = useRouter();
@@ -11,6 +11,8 @@ export default function SuccessScreen() {
     "Agents vérifiés près de vous",
     "Historique de vos transactions"
   ];
+
+  const { role } = useLocalSearchParams();
 
   return (
     <SafeAreaView style={styles.safeArea}>
@@ -24,7 +26,7 @@ export default function SuccessScreen() {
         
         <Text style={styles.title}>Compte créé !</Text>
         <Text style={styles.subtitle}>
-          Votre compte a été créé avec succès. Vous pouvez maintenant utiliser KORIA pour vos transferts.
+          Votre compte a été créé avec succès. Vous pouvez maintenant utiliser KORIA pour vos opérations.
         </Text>
         
         {/* Features */}
@@ -39,7 +41,13 @@ export default function SuccessScreen() {
         
         <TouchableOpacity 
           style={styles.button}
-          onPress={() => router.replace('/(tabs)')}
+          onPress={() => {
+            if (role === 'agent') {
+              router.replace('/(agent)');
+            } else {
+              router.replace('/(tabs)');
+            }
+          }}
         >
           <Text style={styles.buttonText}>Commencer</Text>
         </TouchableOpacity>

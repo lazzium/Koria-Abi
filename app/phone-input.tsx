@@ -1,11 +1,12 @@
 import React from 'react';
 import { View, Text, StyleSheet, TouchableOpacity, SafeAreaView, TextInput } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
-import { useRouter } from 'expo-router';
+import { useRouter, useLocalSearchParams } from 'expo-router';
 import { KoriaLogo } from '../components/KoriaLogo';
 
 export default function PhoneInputScreen() {
   const router = useRouter();
+  const { role } = useLocalSearchParams();
 
   return (
     <SafeAreaView style={styles.safeArea}>
@@ -50,7 +51,7 @@ export default function PhoneInputScreen() {
         <View style={styles.footer}>
           <TouchableOpacity 
             style={styles.button}
-            onPress={() => router.push('/otp')}
+            onPress={() => router.push({ pathname: '/otp', params: { role } })}
           >
             <Text style={styles.buttonText}>Envoyer le code</Text>
           </TouchableOpacity>
