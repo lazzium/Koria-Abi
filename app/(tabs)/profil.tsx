@@ -7,11 +7,20 @@ const favoriteNetworks = [
   { name: "Moov", number: "+229 66 12 34 56", color: "#3b82f6" },
 ];
 
-export default function AutreScreen() {
+import { useRouter } from 'expo-router';
+
+// ... (favoriteNetworks constant)
+
+export default function ProfilScreen() {
+  const router = useRouter();
+
   return (
     <View style={styles.container}>
       {/* Header */}
       <View style={styles.header}>
+        <TouchableOpacity onPress={() => router.back()}>
+          <Ionicons name="arrow-back" size={24} color="#111827" />
+        </TouchableOpacity>
         <Text style={styles.headerTitle}>Profil</Text>
       </View>
       
@@ -53,6 +62,29 @@ export default function AutreScreen() {
           </TouchableOpacity>
         </View>
         
+        {/* Menu Additionnel (Parrainage & Paramètres) */}
+        <View style={styles.section}>
+          <Text style={styles.sectionTitle}>OPTIONS</Text>
+          
+          <TouchableOpacity style={styles.infoRow} onPress={() => router.push('/referral')}>
+            <Ionicons name="gift" size={20} color="#14b8a6" />
+            <View style={styles.infoTextContainer}>
+              <Text style={styles.infoValue}>Parrainage</Text>
+              <Text style={styles.infoLabel}>Gagnez des récompenses</Text>
+            </View>
+            <Ionicons name="chevron-forward" size={20} color="#d1d5db" />
+          </TouchableOpacity>
+          
+          <TouchableOpacity style={[styles.infoRow, { borderBottomWidth: 0 }]}>
+            <Ionicons name="settings" size={20} color="#6b7280" />
+            <View style={styles.infoTextContainer}>
+              <Text style={styles.infoValue}>Paramètres</Text>
+              <Text style={styles.infoLabel}>Sécurité et préférences</Text>
+            </View>
+            <Ionicons name="chevron-forward" size={20} color="#d1d5db" />
+          </TouchableOpacity>
+        </View>
+
         {/* Favorite networks */}
         <View style={styles.section}>
           <View style={styles.sectionHeader}>

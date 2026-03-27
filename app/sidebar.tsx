@@ -6,11 +6,8 @@ import { KoriaLogo } from '../components/KoriaLogo';
 
 const menuItems = [
   { icon: "home", label: "Accueil", active: true, route: "/(tabs)" },
-  { icon: "time", label: "Historique", active: false, route: "/(tabs)/transfert" },
-  { icon: "person", label: "Profil", active: false, route: "/(tabs)/autre" },
+  { icon: "person", label: "Profil", active: false, route: "/(tabs)/profil" },
   { icon: "notifications", label: "Notifications", badge: 3, active: false, route: "/notifications" },
-  { icon: "gift", label: "Parrainage", active: false, route: "/referral" },
-  { icon: "settings", label: "Paramètres", active: false, route: "/(tabs)/autre" },
 ];
 
 export default function SidebarScreen() {

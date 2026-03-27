@@ -16,7 +16,7 @@ export default function TabLayout() {
         headerShown: false,
         tabBarButton: HapticTab,
         tabBarStyle: {
-          backgroundColor: colorScheme === 'dark' ? '#000' : '#fff',
+          display: 'none',
         }
       }}>
       <Tabs.Screen
@@ -27,20 +27,19 @@ export default function TabLayout() {
         }}
       />
       <Tabs.Screen
-        name="transfert"
+        name="profil"
         options={{
-          title: 'Transfert',
-          tabBarIcon: ({ color }) => <Ionicons size={28} name="swap-horizontal" color={color} />,
+          title: 'Profil',
+          tabBarIcon: ({ color }) => <Ionicons size={28} name="person" color={color} />,
         }}
       />
+      {/* Masquer transfert_old de la barre d'onglets */}
       <Tabs.Screen
-        name="autre"
+        name="transfert_old"
         options={{
-          title: 'Autre',
-          tabBarIcon: ({ color }) => <Ionicons size={28} name="person" color={color} />,
+          href: null,
         }}
       />
     </Tabs>
   );
 }
-

@@ -1,14 +1,13 @@
-import { Tabs } from 'react-provider-or-something-equivalent...?';
-import { Tabs as ExpoTabs } from 'expo-router';
+import { Tabs } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
 import React from 'react';
 
 export default function AgentLayout() {
   return (
-    <ExpoTabs
+    <Tabs
       screenOptions={{
         headerShown: false,
-        tabBarActiveTintColor: '#0D9488', // darker teal
+        tabBarActiveTintColor: '#0D9488',
         tabBarInactiveTintColor: '#9CA3AF',
         tabBarStyle: {
           paddingBottom: 8,
@@ -19,34 +18,44 @@ export default function AgentLayout() {
           borderTopColor: '#F3F4F6',
         },
       }}>
-      <ExpoTabs.Screen
+      {/* === Les 4 onglets visibles === */}
+      <Tabs.Screen
         name="index"
         options={{
           title: 'Tableau de bord',
           tabBarIcon: ({ color }) => <Ionicons name="home" size={24} color={color} />,
         }}
       />
-      <ExpoTabs.Screen
+      <Tabs.Screen
         name="missions"
         options={{
           title: 'Missions',
           tabBarIcon: ({ color }) => <Ionicons name="map" size={24} color={color} />,
         }}
       />
-      <ExpoTabs.Screen
+      <Tabs.Screen
         name="wallet"
         options={{
           title: 'Portefeuille',
           tabBarIcon: ({ color }) => <Ionicons name="wallet" size={24} color={color} />,
         }}
       />
-      <ExpoTabs.Screen
+      <Tabs.Screen
         name="profile"
         options={{
           title: 'Profil',
           tabBarIcon: ({ color }) => <Ionicons name="person" size={24} color={color} />,
         }}
       />
-    </ExpoTabs>
+
+      {/* === Écrans masqués de la barre d'onglets === */}
+      <Tabs.Screen name="execution" options={{ href: null }} />
+      <Tabs.Screen name="kyc" options={{ href: null }} />
+      <Tabs.Screen name="mission-success" options={{ href: null }} />
+      <Tabs.Screen name="sidebar" options={{ href: null }} />
+      <Tabs.Screen name="waiting-deposit" options={{ href: null }} />
+      <Tabs.Screen name="mission-alert" options={{ href: null }} />
+      <Tabs.Screen name="liquidity-check" options={{ href: null }} />
+    </Tabs>
   );
 }
